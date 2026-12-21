@@ -40,15 +40,15 @@ const login = async(peticion, respuesta) => {
         let user = await User.findOne({email: email})
         
         if (!user) {
-            return respuesta.status(404).json({
-                msg: "El correo no existe"
+            return respuesta.status(401).json({
+                msg: "Credenciales invalidas"
             })
         }
 
         const esValida = await bcript.compare(password, user.password)
 
         if (!esValida) {
-            return respuesta.status(400).json({
+            return respuesta.status(401).json({
                 msg: "Error al inciar sesion, contraseña incorrecta"
             })
             

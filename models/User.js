@@ -3,24 +3,28 @@ const mondongo = require("mongoose")
 const userSchema = new mondongo.Schema({
     name: {
         type: String,
-        require: true
+        required: true,
+        trim: true
     },
     email: {
         type: String,
-        require: true,
-        unique: true
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
     },
     password: {
         type: String,
-        require: true
+        required: true
     },
     isVip: {
         type: Boolean,
-        require: true
+        required: false
     },
     phone: {
         type: String,
-        require: true
+        required: true,
+        trim: true
     }
 })
 

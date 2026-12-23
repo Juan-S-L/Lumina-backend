@@ -29,7 +29,7 @@ const registrar = async(peticion, respuesta) => {
         })
     } catch (error) {
         return respuesta.status(500).json({
-            msg: `Error al registrar usuario ${error.message}`
+            msg: `Error al registrar usuario [${error.message}]`
         })
     }
 }
@@ -38,14 +38,17 @@ const login = async(peticion, respuesta) => {
     try {
         const {email,password} = peticion.body
         let user = await User.findOne({email: email})
+        
+        if (!user) {
+            return respuesta.status(401).json({
+                msg: "Credenciales invalidas"
+            })
+        }
+
         const esValida = await bcript.compare(password, user.password)
 
-        if (!user) {
-            return respuesta.status(404).json({
-                msg: "Error al inciar sesion"
-            })
-        }else if (!esValida) {
-            return respuesta.status(400).json({
+        if (!esValida) {
+            return respuesta.status(401).json({
                 msg: "Error al inciar sesion, contraseña incorrecta"
             })
             
@@ -62,7 +65,7 @@ const login = async(peticion, respuesta) => {
         })
     } catch (error) {
         return respuesta.status(500).json({
-            msg: `Error al iniciar sesion: Tipo de error ${error.message}`
+            msg: `Error al iniciar sesion: Tipo de error [${error.message}]`
         })
     }
 }

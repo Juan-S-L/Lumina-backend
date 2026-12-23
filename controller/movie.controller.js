@@ -36,6 +36,7 @@ const crearPelicula = async (peticion, respuesta) => {
     }
 }
 
+// editar/actualizar pelicula
 const actualizarPelicula = async (peticion, respuesta) => {
     try {
         const {id} = peticion.params
@@ -58,6 +59,28 @@ const actualizarPelicula = async (peticion, respuesta) => {
     } catch (error) {
         return respuesta.status(500).json({
             msg: `Error al editar/actualizar la pelicula: ${error.message} `
+        })
+    }
+}
+
+// eliminar pelicula
+const eliminarPelicula = async (peticion, respuesta) => {
+    try {
+        const {id} = peticion.params
+        const pelicula = await Movie.findByIdAndDelete(id)
+
+        if(!pelicula) {
+            return respuesta.status(404).json({
+                msg: "Pelicula no existe"
+            })
+        }
+
+        return respuesta.status(200).json({
+            msg: "La pelicula fue eliminada exitosamente "
+        })
+    } catch (error) {
+        return respuesta.status(500).json({
+            msg: `Error al eliminar la pelicula: ${error.message}`
         })
     }
 }
@@ -98,5 +121,6 @@ module.exports = {
     crearPelicula,
     obtenerInfoPelicula,
     obtenerPeliculas,
-    actualizarPelicula
+    actualizarPelicula,
+    eliminarPelicula
 }

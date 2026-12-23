@@ -36,11 +36,37 @@ const crearPelicula = async (peticion, respuesta) => {
     }
 }
 
+const actualizarPelicula = async (peticion, respuesta) => {
+    try {
+        const {id} = peticion.params
+        const pelicula = await Movie.findByIdAndUpdate(
+            id,
+            peticion.body,
+            {new: true, runValidators: true}
+        )
+
+        if(!pelicula) {
+            return respuesta.status(404).json({
+                msg: "Pelicula no existe"
+            })
+        }
+
+        return respuesta.status(200).json({
+            msg: "Se actualizo correctamente",
+            pelicula
+        })
+    } catch (error) {
+        return respuesta.status(500).json({
+            msg: `Error al editar/actualizar la pelicula: ${error.message} `
+        })
+    }
+}
+
 // obtener informacion de una sola pelicula
 const obtenerInfoPelicula = async (peticion, respuesta) => {
     try {
         const {id} = peticion.params
-        const pelicula = await Movie.findOne({imdbID: id})
+        const pelicula = await Movie.findById({_id: id})
     
         if(!pelicula) {
             return respuesta.status(404).json({
@@ -71,5 +97,6 @@ const obtenerPeliculas = async (peticion, respuesta) => {
 module.exports = {
     crearPelicula,
     obtenerInfoPelicula,
-    obtenerPeliculas
+    obtenerPeliculas,
+    actualizarPelicula
 }

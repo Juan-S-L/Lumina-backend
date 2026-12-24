@@ -6,12 +6,12 @@ const {crearPelicula, obtenerInfoPelicula, obtenerPeliculas, actualizarPelicula,
 const verificarToken = require("../middleware/token.middleware")
 const validadorMiddleware = require("../middleware/validator.middleware")
 
-const {registerValidator, idValidator} = require("../validator/movie.validator")
+const {registerValidator, optionalValidator, idValidator} = require("../validator/movie.validator")
 
 router.post("/registrar", verificarToken, registerValidator, validadorMiddleware, crearPelicula)
 router.get("/:id", idValidator, validadorMiddleware, obtenerInfoPelicula)
 router.get("/", obtenerPeliculas)
-router.put("/editar/:id", idValidator, verificarToken, validadorMiddleware, actualizarPelicula)
-router.delete("/eliminar/:id", idValidator, verificarToken, validadorMiddleware, eliminarPelicula)
+router.put("/editar/:id", verificarToken, idValidator, optionalValidator, validadorMiddleware, actualizarPelicula)
+router.delete("/eliminar/:id", verificarToken, idValidator, validadorMiddleware, eliminarPelicula)
 
 module.exports = router

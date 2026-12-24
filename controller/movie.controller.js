@@ -27,7 +27,8 @@ const crearPelicula = async (peticion, respuesta) => {
         await pelicula.save()
 
         return respuesta.status(201).json({
-            msg: "La pelicula fue registrada exitosamente"
+            msg: "La pelicula fue registrada exitosamente",
+            pelicula
         })
     } catch (error) {
         return respuesta.status(500).json({
@@ -89,7 +90,7 @@ const eliminarPelicula = async (peticion, respuesta) => {
 const obtenerInfoPelicula = async (peticion, respuesta) => {
     try {
         const {id} = peticion.params
-        const pelicula = await Movie.findById({_id: id})
+        const pelicula = await Movie.findById(id)
     
         if(!pelicula) {
             return respuesta.status(404).json({

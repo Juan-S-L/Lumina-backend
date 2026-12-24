@@ -3,7 +3,6 @@ const router = express.Router()
 
 const {registrar, login} = require("../controller/auth.controller")
 
-const verificarToken = require("../middleware/token.middleware")
 const validadorMiddleware = require("../middleware/validator.middleware")
 
 const {registerValidator, loginValidator} = require("../validator/auth.validator")

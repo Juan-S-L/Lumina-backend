@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "aa3734b7-21b0-405a-b2c0-2c5425a7e32c",
+    "name": "Lumina",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33150513",
+    "_collection_link": "https://go.postman.co/collection/33150513-aa3734b7-21b0-405a-b2c0-2c5425a7e32c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Usuario",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Juanse\",\r\n    \"email\": \"Juanse@gmail.com\",\r\n    \"password\": \"#contraSena123\",\r\n    \"isVip\": true,\r\n    \"phone\": \"123456879\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/registrar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "registrar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar sesión",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"jhon@gmail.com\",\r\n    \"password\": \"#contraSena123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "## Usuario\n\nAgrupa los endpoints de gestión de cuentas de usuario de la API de Lumina (`/api/users`), responsables del alta y la autenticación.\n\n### Contenido\n- **Registrar Usuario** (`POST /api/users/registrar`): crea una nueva cuenta de usuario.\n- **Iniciar sesión** (`POST /api/users/login`): autentica al usuario y devuelve el token JWT necesario para acceder a los endpoints protegidos, como los de la carpeta Pelicula.\n\n### Uso\nEjecuta primero Registrar Usuario (si aún no tienes cuenta) y luego Iniciar sesión para obtener el token que se reutiliza en el resto de la colección."
+    },
+    {
+      "name": "Pelicula",
+      "item": [
+        {
+          "name": "Registrar Pelicula",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"imdbID\": \"tt5889204\",\r\n    \"title\": \"Pokémon the Movie: Volcanion and the Mechanical Marvel\",\r\n    \"genre\": \"Animation, Action, Adventure\",\r\n    \"year\": \"2016\",\r\n    \"plot\": \"A mystical Pokémon by the name of Volcanion must accept Ash's help to rescue the Azoth Kingdom.\",\r\n    \"poster\": \"https://m.media-amazon.com/images/M/MV5BMTk0NzI2Y2YtOGVjYi00YTUwLWEwNmEtODk1YjlhYzQ0ZTY5XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg\",\r\n    \"raiting\": \"5.9/10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/movies/registrar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "movies",
+                "registrar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver Detalle de una Pelicula",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/movies/6b2bff8fbde349e899d666bf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "movies",
+                "6b2bff8fbde349e899d666bf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver Peliculas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/movies/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "movies",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Pelicula",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"raiting\": \"8.5/10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/movies/editar/6b2bff8fbde349e899d666bf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "movies",
+                "editar",
+                "6b2bff8fbde349e899d666bf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Pelicula",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/movies/eliminar/6b2c26f44eda8e19fd8191bc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "movies",
+                "eliminar",
+                "6b2c26f44eda8e19fd8191bc"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "## Pelicula\n\nSolicitudes para gestionar películas a través de la API de Lumina (`/api/movies`). La carpeta cubre el ciclo CRUD completo de una película.\n\n### Solicitudes\n- **Registrar Pelicula** (`POST /api/movies/registrar`): crea una nueva película.\n- **Ver Peliculas** (`GET /api/movies/`): lista todas las películas registradas.\n- **Ver Detalle de una Pelicula** (`GET /api/movies/:id`): obtiene el detalle de una película por su ID.\n- **Actualizar Pelicula** (`PUT /api/movies/editar/:id`): modifica una película existente.\n- **Eliminar Pelicula** (`DELETE /api/movies/eliminar/:id`): elimina una película por su ID.\n\n### Notas\n- Las solicitudes se ejecutan contra un servidor local (`http://localhost:3000`).\n- Las solicitudes que apuntan a una película concreta requieren un ID válido en la URL.\n- Algunos endpoints pueden requerir autenticación. Obtén un token con la solicitud de inicio de sesión de la carpeta Usuario."
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "secret": true
+    }
+  ]
+}
